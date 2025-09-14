@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALIX07 Cyber Security Tools</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Courier New', monospace;
+      background: #000;
+      color: #f2f2f2;
+      overflow-x: hidden;
+    }
+    /* ===== MATRIX INTRO ===== */
+    #matrixCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: black;
+      z-index: 1000;
+    }
+    #introText {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: #00ff99;
+      font-size: 2em;
+      text-shadow: 0 0 15px #00ff99;
+      z-index: 1001;
+      font-weight: bold;
+    }
+    #mainContent {
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(90deg, #000, #111);
+      padding: 20px;
+      text-align: center;
+      font-size: 2em;
+      font-weight: bold;
+      color: #00ff99;
+      text-shadow: 0 0 20px #00ff99;
+    }
+    /* ===== PRODUCTS ===== */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: #111;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 0 20px rgba(0, 255, 153, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 30px rgba(0, 255, 153, 0.6);
+    }
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      max-height: 180px;
+      object-fit: cover;
+      border: 2px solid #00ff99;
+    }
+    .card h3 {
+      margin: 10px 0 5px;
+      color: #00ffcc;
+      text-shadow: 0 0 8px #00ffcc;
+    }
+    .card p {
+      margin: 5px 0;
+    }
+    .price {
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #ffcc00;
+      text-shadow: 0 0 8px #ffcc00;
+    }
+    button {
+      background: #00ff99;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 0 10px #00ff99;
+    }
+    button:hover {
+      background: #00cc77;
+      box-shadow: 0 0 20px #00ff99;
+    }
+  </style>
+</head>
+<body>
+  <!-- MATRIX INTRO -->
+  <canvas id="matrixCanvas"></canvas>
+  <div id="introText">ALIX07 SYSTEM LOADING...</div>
+
+  <!-- MAIN CONTENT -->
+  <div id="mainContent">
+    <header>🔥 ALIX07 Cyber Security Tools 🔥</header>
+    <div class="container">
+      <div class="card">
+        <img src="https://i.imgur.com/ehwS1Fa.jpeg" alt="scan_cams.py">
+        <h3>scan_cams.py</h3>
+        <p>Powerful camera scanner with proof logs.</p>
+        <p class="price">250 MAD</p>
+        <button>View Tool</button>
+      </div>
+
+      <div class="card">
+        <img src="https://i.imgur.com/1gJWk7o.jpeg" alt="VVVVIP_WIFISCAN_BYALIX07.py">
+        <h3>VVVVIP_WIFISCAN_BYALIX07.py</h3>
+        <p>Elite Wi-Fi scanner for network security testing.</p>
+        <p class="price">500 MAD</p>
+        <button>View Tool</button>
+      </div>
+
+      <div class="card">
+        <img src="https://i.imgur.com/df5XnRa.jpeg" alt="Satelite_vip.py">
+        <h3>Satelite_vip.py</h3>
+        <p>Satellite scanner simulation with deep scan logs.</p>
+        <p class="price">450 MAD</p>
+        <button>View Tool</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // MATRIX RAIN EFFECT
+    const canvas = document.getElementById("matrixCanvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    const letters = "01";
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function draw() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0f0";
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+    setInterval(draw, 33);
+
+    // AUTO SKIP INTRO
+    setTimeout(() => {
+      document.getElementById("matrixCanvas").style.display = "none";
+      document.getElementById("introText").style.display = "none";
+      document.getElementById("mainContent").style.display = "block";
+    }, 3000);
+  </script>
+</body>
+</html>
